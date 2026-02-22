@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>custom.html - Tailwind Custom Component</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style type="text/tailwindcss">
+        /* Gunakan @layer components untuk mendefinisikan class custom 
+           agar tetap mendukung fitur modifier seperti hover:, focus:, dsb.
+        */
+        @layer components {
+            /* Warna custom tertentu: Emerald (Hijau) sebagai pengganti Blue */
+            .tab-item {
+                @apply px-4 py-2 text-sm font-medium border-b-2 transition duration-300;
+            }
+
+            .tab-active {
+                @apply border-emerald-500 text-emerald-600;
+            }
+
+            .tab-inactive {
+                @apply border-transparent text-gray-500 hover:text-emerald-600 hover:border-emerald-300;
+            }
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center h-screen bg-gray-50">
+
+    <div class="w-full max-w-md bg-white p-6 rounded-xl shadow-md">
+        <div class="flex border-b border-gray-300">
+            
+            <button class="tab-item tab-active">
+                Tab 1
+            </button>
+
+            <button class="tab-item tab-inactive">
+                Tab 2
+            </button>
+
+            <button class="tab-item tab-inactive">
+                Tab 3
+            </button>
+            
+        </div>
+    </div>
+
+</body>
+</html>
